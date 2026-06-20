@@ -7,7 +7,7 @@
  * DOIT etre importe via dynamic({ ssr: false }) — Leaflet necessite window.
  */
 
-import { useEffect, useRef, useImperativeHandle, forwardRef } from 'react'
+import { useEffect, useRef, useImperativeHandle, forwardRef, useState } from 'react'
 import type { Etablissement, Portee } from '@/types/loueur'
 import type { RegionInfo } from '@/lib/regions'
 import {
@@ -52,6 +52,7 @@ const MapView = forwardRef<MapViewHandle, MapViewProps>(function MapView(
   const containerRef = useRef<HTMLDivElement>(null)
   const mapRef = useRef<import('leaflet').Map | null>(null)
   const clusterGroupRef = useRef<import('leaflet').MarkerClusterGroup | null>(null)
+  const [mapReady, setMapReady] = useState(false)
 
   // Expose zoomToRegion via forwardRef
   useImperativeHandle(ref, () => ({
@@ -70,10 +71,15 @@ const MapView = forwardRef<MapViewHandle, MapViewProps>(function MapView(
   useEffect(() => {
     if (!containerRef.current || mapRef.current) return
 
-    void Promise.all([
-      import('leaflet'),
-      import('leaflet.markercluster'),
-    ]).then(([L]) => {
+    void (async () => {
+      // Leaflet doit etre sur window.L avant que markercluster s importe
+      const leafletModule = await import('leaflet')
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      ;(window as any).L = (leafletModule as any).default || leafletModule
+      await import('leaflet.markercluster')
+      // Apres les 2 imports, window.L est l instance Leaflet augmentee
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      const L = (window as any).L as typeof import('leaflet')
       if (!containerRef.current || mapRef.current) return
 
       // Fix icones Next.js
@@ -98,7 +104,8 @@ const MapView = forwardRef<MapViewHandle, MapViewProps>(function MapView(
           if (!map.hasLayer(osmLayer)) osmLayer.addTo(map)
         }
       })
-    })
+      setMapReady(true)
+    })()
 
     return () => {
       if (mapRef.current) {
@@ -110,13 +117,16 @@ const MapView = forwardRef<MapViewHandle, MapViewProps>(function MapView(
   }, [])
 
   // Mise a jour des marqueurs et du cluster quand etablissements change
+  // mapReady est dans les deps pour se declencher apres l init asynchrone de la carte
   useEffect(() => {
-    if (!mapRef.current) return
+    if (!mapReady || !mapRef.current) return
 
-    void Promise.all([
-      import('leaflet'),
-      import('leaflet.markercluster'),
-    ]).then(([L]) => {
+    void (async () => {
+      // window.L est deja defini et augmente par markercluster (init effect complete)
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      const L = (window as any).L as typeof import('leaflet') & {
+        markerClusterGroup: (opts?: unknown) => import('leaflet').MarkerClusterGroup
+      }
       if (!mapRef.current) return
 
       // Supprimer l ancien cluster group
@@ -187,8 +197,8 @@ const MapView = forwardRef<MapViewHandle, MapViewProps>(function MapView(
 
       mapRef.current.addLayer(clusterGroup)
       clusterGroupRef.current = clusterGroup
-    })
-  }, [etablissements, onSelect])
+    })()
+  }, [etablissements, onSelect, mapReady])
 
   return <div ref={containerRef} className={styles.map} />
 })
