@@ -1,0 +1,8 @@
+/* src/components/map/MapView.module.css */
+
+.map {
+  height: 100%;
+  width: 100%;
+  position: relative;
+  z-index: 1;
+}

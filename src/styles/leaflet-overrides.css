@@ -1,0 +1,138 @@
+/* src/styles/leaflet-overrides.css
+ *
+ * Surcharges CSS pour les classes Leaflet apres chargement de Mozaic.
+ * Charge apres @mozaic-ds/react/lib/index.css pour eviter les conflits.
+ */
+
+/* ─── Conteneur carte ───────────────────────────────────────────────────── */
+
+.leaflet-container {
+  height: 100%;
+  width: 100%;
+  font-family: inherit;
+  background: #e8e8e8;
+}
+
+/* Reset eventuel de Mozaic sur les elements Leaflet */
+.leaflet-container * {
+  box-sizing: content-box;
+}
+
+/* ─── Marqueurs par Portee ──────────────────────────────────────────────── */
+
+.marker-national,
+.marker-regional,
+.marker-local {
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+  cursor: pointer;
+  transition: transform 0.1s ease;
+}
+
+.marker-national:hover,
+.marker-regional:hover,
+.marker-local:hover {
+  transform: scale(1.3);
+  z-index: 1000 !important;
+}
+
+.marker-national {
+  background-color: var(--color-national, #d32f2f);
+}
+
+.marker-regional {
+  background-color: var(--color-regional, #f57c00);
+}
+
+.marker-local {
+  background-color: var(--color-local, #388e3c);
+}
+
+/* ─── Tooltip Mozaic ────────────────────────────────────────────────────── */
+
+.leaflet-tooltip-mozaic {
+  background-color: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  color: #1a1a1a;
+  font-family: inherit;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  max-width: 200px;
+  padding: 0.5rem 0.625rem;
+  pointer-events: none;
+}
+
+.leaflet-tooltip-mozaic::before {
+  display: none;
+}
+
+/* ─── Controles ─────────────────────────────────────────────────────────── */
+
+.leaflet-control-zoom a {
+  font-family: inherit;
+}
+
+/* ─── Attribution ───────────────────────────────────────────────────────── */
+
+.leaflet-control-attribution {
+  font-size: 0.65rem;
+  background: rgba(255, 255, 255, 0.7);
+}
+
+/* ─── Clusters Leaflet.markercluster ────────────────────────────────────── */
+
+/* Remplace les styles par defaut du plugin */
+.leaflet-cluster-national,
+.leaflet-cluster-regional,
+.leaflet-cluster-local {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 3px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: transform 0.1s ease;
+}
+
+.leaflet-cluster-national:hover,
+.leaflet-cluster-regional:hover,
+.leaflet-cluster-local:hover {
+  transform: scale(1.1);
+}
+
+.leaflet-cluster-national {
+  background-color: var(--color-national, #d32f2f);
+  width: 36px !important;
+  height: 36px !important;
+  margin-left: -18px !important;
+  margin-top: -18px !important;
+}
+
+.leaflet-cluster-regional {
+  background-color: var(--color-regional, #f57c00);
+  width: 36px !important;
+  height: 36px !important;
+  margin-left: -18px !important;
+  margin-top: -18px !important;
+}
+
+.leaflet-cluster-local {
+  background-color: var(--color-local, #388e3c);
+  width: 36px !important;
+  height: 36px !important;
+  margin-left: -18px !important;
+  margin-top: -18px !important;
+}
+
+/* Masquer les styles par defaut markercluster */
+.leaflet-cluster-anim .leaflet-marker-icon,
+.leaflet-cluster-anim .leaflet-marker-shadow {
+  transition: transform 0.3s ease-out, opacity 0.3s ease-in;
+}
