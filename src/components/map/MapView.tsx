@@ -166,9 +166,9 @@ const MapView = forwardRef<MapViewHandle, MapViewProps>(function MapView(
         local: 'Local',
       }
       const niveauxLabel: Record<string, string> = {
-        n1: 'N1 DIY',
-        n2: 'N2 Chantier simple',
-        n3: 'N3 Chantier complexe',
+        n1: 'N1 Grand Public / DIY',
+        n2: 'N2 Chantiers simples',
+        n3: 'N3 Chantiers complexes',
       }
 
       for (const etab of etablissements) {

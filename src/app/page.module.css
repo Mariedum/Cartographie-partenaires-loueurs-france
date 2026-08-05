@@ -64,9 +64,9 @@
   overflow: hidden;
 }
 
-/* Zone scrollable (FilterPanel en haut du panel) */
+/* Zone scrollable (FilterPanel en haut du panel) — 2/3 du panel */
 .panelScrollable {
-  flex: 1;
+  flex: 2;
   overflow-y: auto;
   min-height: 0;
 }

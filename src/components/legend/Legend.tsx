@@ -19,9 +19,18 @@ const PORTEES = [
 ] as const
 
 const NIVEAUX = [
-  { label: 'N1 DIY',              desc: 'Perceuses, nettoyeurs HP, échafaudages légers' },
-  { label: 'N2 Chantier simple',  desc: 'Compresseurs, marteaux-piqueurs, groupes < 20 kVA' },
-  { label: 'N3 Chantier complexe', desc: 'Nacelles, mini-pelles, groupes industriels' },
+  {
+    label: 'N1 Grand Public / DIY',
+    desc: 'Perceuses, visseuses, nettoyeurs HP domestiques, échelles, échafaudages légers, ponceuses…',
+  },
+  {
+    label: 'N2 Chantiers simples',
+    desc: 'Compresseurs, marteaux-piqueurs, groupes < 20 kVA, bétonnières, meuleuses pro, échafaudages roulants…',
+  },
+  {
+    label: 'N3 Chantiers complexes',
+    desc: 'Nacelles élévatrices, mini-pelles, groupes > 20 kVA, chariots élévateurs, grues, compacteurs…',
+  },
 ] as const
 
 function formatDate(isoDate: string): string {
