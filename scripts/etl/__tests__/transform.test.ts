@@ -34,6 +34,7 @@ function makeRaw(overrides: Partial<RawEtablissement> = {}): RawEtablissement {
     ca: null,
     effectif: null,
     naf: '77.29Z',
+    nafSiege: null,
     nombreEtablissementsOuverts: 1,
     ...overrides,
   }

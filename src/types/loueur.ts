@@ -47,8 +47,8 @@ export interface Etablissement {
   /** Tranche d effectif Sirene (null si non renseignee) */
   effectif: string | null
   /** Code NAF de l etablissement (ex: "77.29Z") */
-  naf: string
-  /** Portee geographique du Loueur auquel appartient cet etablissement */
+  naf: string  /** Code NAF du siege de l'entreprise (peut differer du NAF etablissement) */
+  nafSiege?: string  /** Portee geographique du Loueur auquel appartient cet etablissement */
   portee: Portee
   /** Niveaux de chantier couverts par ce Loueur */
   niveaux: NiveauChantier[]

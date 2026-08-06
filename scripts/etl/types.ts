@@ -61,4 +61,6 @@ export interface RawEtablissement {
   effectif: string | null
   naf: string
   nombreEtablissementsOuverts: number
+  /** Code NAF du siège de l'entreprise (peut différer du NAF établissement) */
+  nafSiege: string | null
 }

@@ -9,6 +9,7 @@
  */
 
 import type { Etablissement } from '@/types/loueur'
+import { getNafLibelle, isHorsPerimetre } from '@/lib/naf-libelles'
 import styles from './DetailDrawer.module.css'
 
 interface DetailDrawerProps {
@@ -106,6 +107,20 @@ export default function DetailDrawer({ etablissement, snapshotDate, onClose }: D
             )}
             <DetailRow label="SIRET" value={etablissement.siret} />
             <DetailRow label="Code NAF" value={etablissement.naf} />
+            <DetailRow label="Activité" value={getNafLibelle(etablissement.naf)} />
+            {etablissement.nafSiege && etablissement.nafSiege !== etablissement.naf && (
+              <>
+                <DetailRow
+                  label="Activité siège"
+                  value={`${etablissement.nafSiege} — ${getNafLibelle(etablissement.nafSiege)}`}
+                />
+                {isHorsPerimetre(etablissement.nafSiege) && (
+                  <div className={styles.alerteBadge}>
+                    ⚠ Activité siège hors périmètre DIY / bâtiment
+                  </div>
+                )}
+              </>
+            )}
           </section>
 
           {/* Localisation */}

@@ -66,6 +66,7 @@ export function transformEtablissements(raw: RawEtablissement[]): Etablissement[
         ca: etab.ca,
         effectif: etab.effectif,
         naf: etab.naf,
+        nafSiege: etab.nafSiege ?? undefined,
         portee,
         niveaux,
         sourceQualification: source,

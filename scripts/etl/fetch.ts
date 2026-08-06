@@ -98,6 +98,7 @@ function normalizeEtablissement(
     ca: extractCA(company.finances),
     effectif: company.tranche_effectif_salarie ?? null,
     naf: etab.activite_principale || company.activite_principale,
+    nafSiege: company.siege?.activite_principale ?? null,
     nombreEtablissementsOuverts: company.nombre_etablissements_ouverts,
   }
 }
